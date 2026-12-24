@@ -3,164 +3,75 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cube Practice</title>
-<style>
-  body { margin: 0; font-family: system-ui, sans-serif; background: #14171c; color: #f2f4f7; text-align: center; }
-  main { max-width: 760px; margin: 0 auto; padding: 16px; }
-  h1 { margin: 0; font-size: 1.5rem; }
-  p { margin: 6px 0; color: #aab3c0; }
-  #cube { width: 100%; height: min(52vh, 440px); }
-  twisty-player { width: 100%; height: 100%; }
-  #moves { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 8px 0 14px; }
-  .move { font: 600 1.25rem ui-monospace, monospace; min-width: 2.2em; padding: 6px 4px; border-radius: 8px; border: 2px solid #343b47; background: none; color: inherit; cursor: pointer; }
-  .move.done { color: #6f7a89; }
-  .move.now { background: #ffd500; border-color: #ffd500; color: #111; }
-  .controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 8px 0; }
-  .controls button { font-size: 1rem; padding: 10px 16px; border-radius: 10px; border: 0; background: #2b323d; color: inherit; cursor: pointer; }
-  .controls button.primary, .controls button[aria-pressed="true"] { background: #2f6fed; }
-  small { color: #7d8796; }
-</style>
+<meta name="robots" content="noindex">
+<title>Cube Lab</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main>
-  <h1>2-Look PLL: Headlights</h1>
-  <p>Two corners on one side match (the "headlights"). Hold that side on your <b>left</b>, yellow on top.</p>
-  <div id="cube"></div>
-  <div id="moves" aria-label="Moves"></div>
-  <div class="controls">
-    <button id="restart">⏮ Start over</button>
-    <button id="back">◀ Back</button>
-    <button id="play" class="primary">▶ Play</button>
-    <button id="next">Next ▶</button>
-  </div>
-  <div class="controls" id="speeds">
-    <button data-speed="0.4" aria-pressed="false">Slow</button>
-    <button data-speed="1" aria-pressed="true">Normal</button>
-    <button data-speed="2" aria-pressed="false">Fast</button>
-  </div>
-  <small>Drag the cube to look around. Keys: space = play, ← → = one move. Tap a move to jump there.</small>
+<section id="lock" hidden>
+  <div class="badge">🔒</div>
+  <h1>The Cube Lab is locked</h1>
+  <p>Do the secret moves on a solved cube. Then make this match the top.</p>
+  <div id="keypad"></div>
+  <div id="lockMsg" role="status">Tap a square to change its color.</div>
+  <div class="row"><button id="unlock" class="primary">Open the lab</button></div>
+</section>
+
+<section id="opening" hidden>
+  <h1>Welcome, Cube Master!</h1>
+  <p>You opened the lock. The elves are cheering, and one of them has dropped a tray of cookies. The lab is yours now.</p>
+  <button id="enter" class="primary">Go inside</button>
+</section>
+
+<main id="app" hidden>
+  <nav>
+    <button data-view="learn">Learn</button>
+    <button data-view="train">Trainer</button>
+  </nav>
+
+  <section id="learn">
+    <h1>Cube Lab</h1>
+    <p>Finish the bottom two layers, then do these four steps in order. Hold yellow on top.</p>
+    <div id="groups"></div>
+  </section>
+
+  <section id="case" hidden>
+    <h1 id="caseName"></h1>
+    <p id="caseTip"></p>
+    <div id="cube"></div>
+    <div id="moves" aria-label="Moves"></div>
+    <div class="row">
+      <button id="restart">⏮ Start over</button>
+      <button id="back">◀ Back</button>
+      <button id="play" class="primary">▶ Play</button>
+      <button id="next">Next ▶</button>
+    </div>
+    <div class="row" id="speeds">
+      <button data-speed="0.4" aria-pressed="false">Slow</button>
+      <button data-speed="1" aria-pressed="true">Normal</button>
+      <button data-speed="2" aria-pressed="false">Fast</button>
+    </div>
+    <p><small>Drag the cube to look around. Keys: space = play, ← → = one move.</small></p>
+  </section>
+
+  <section id="train" hidden>
+    <h1>Trainer</h1>
+    <p>A case pops up and the clock starts. Do the moves on your cube, then stop the clock.</p>
+    <div id="stage" role="button" tabindex="0"></div>
+    <div class="row" id="after" hidden>
+      <button id="again" class="primary">Next case</button>
+      <button id="watch">Watch it</button>
+      <button id="toss">Don't count that one</button>
+    </div>
+    <h2>Practice these</h2>
+    <div class="picks" id="picks"></div>
+    <h2>Your times</h2>
+    <table id="times"></table>
+    <div class="row"><button id="reset">Erase all times</button></div>
+  </section>
 </main>
-
-<script type="module">
-  import { TwistyPlayer } from "https://cdn.cubing.net/v0/js/cubing/twisty";
-
-  const ALG = "R U R' U' R' F R2 U' R' U' R U R' F'";
-  const moves = ALG.split(" ");
-  const inverse = moves.slice().reverse()
-    .map(m => m.endsWith("2") ? m : m.endsWith("'") ? m.slice(0, -1) : m + "'")
-    .join(" ");
-
-  const player = new TwistyPlayer({
-    puzzle: "3x3x3",
-    alg: ALG,
-    experimentalSetupAlg: "z2 " + inverse,   // yellow on top; the alg ends solved
-    controlPanel: "none",
-    background: "none",
-    hintFacelets: "floating",
-    cameraLatitude: 35,
-    cameraLongitude: 30,
-  });
-  document.getElementById("cube").append(player);
-
-  const $ = id => document.getElementById(id);
-  let position = 0;     // moves completed
-  let playing = false;
-  let run = 0;          // bumping this cancels a running animation
-
-  const buttons = moves.map((m, i) => {
-    const b = document.createElement("button");
-    b.className = "move";
-    b.textContent = m;
-    b.onclick = () => { stop(); position = i; show(); };
-    $("moves").append(b);
-    return b;
-  });
-
-  let speed = 1;
-  // Timeline position (ms) after `n` moves.
-  let times = null;
-  async function loadTimes() {
-    const indexer = await player.experimentalModel.indexer.get();
-    times = moves.map((_, i) => indexer.indexToMoveStartTimestamp(i));
-    times.push(indexer.algDuration());
-  }
-
-  function paint(active) {
-    buttons.forEach((b, i) => {
-      b.classList.toggle("now", i === active);
-      b.classList.toggle("done", i < position && i !== active);
-    });
-    $("play").textContent = playing ? "⏸ Pause" : "▶ Play";
-  }
-
-  function show() {
-    player.timestamp = times[position];
-    paint(position < moves.length ? position : -1);
-  }
-
-  function stop() {
-    run++;
-    playing = false;
-  }
-
-  // Animate from the current move to the next (dir 1) or previous (dir -1).
-  function animate(dir, id) {
-    const index = dir > 0 ? position : position - 1;
-    const from = times[position], to = times[position + dir];
-    const duration = Math.abs(to - from) * 0.7 / speed;
-    paint(index);
-    return new Promise(resolve => {
-      const start = performance.now();
-      function frame(now) {
-        if (id !== run) return resolve(false);
-        const t = Math.min(1, (now - start) / duration);
-        player.timestamp = from + (to - from) * t;
-        if (t < 1) return requestAnimationFrame(frame);
-        position += dir;
-        resolve(true);
-      }
-      requestAnimationFrame(frame);
-    });
-  }
-
-  async function step(dir) {
-    stop();
-    if (position + dir < 0 || position + dir > moves.length) return;
-    const id = run;
-    if (await animate(dir, id)) show();   // highlight the move that comes next
-  }
-
-  async function play() {
-    if (playing) { stop(); show(); return; }
-    if (position === moves.length) position = 0;
-    stop();
-    const id = run;
-    playing = true;
-    while (position < moves.length) {
-      if (!await animate(1, id)) return;
-    }
-    playing = false;
-    paint(-1);
-  }
-
-  await loadTimes();
-  show();
-
-  $("play").onclick = play;
-  $("next").onclick = () => step(1);
-  $("back").onclick = () => step(-1);
-  $("restart").onclick = () => { stop(); position = 0; show(); };
-  $("speeds").onclick = e => {
-    const s = e.target.dataset.speed;
-    if (!s) return;
-    speed = Number(s);   // applies from the next move
-    for (const b of $("speeds").children) b.setAttribute("aria-pressed", b === e.target);
-  };
-  addEventListener("keydown", e => {
-    if (e.code === "Space") { e.preventDefault(); play(); }
-    if (e.code === "ArrowRight") step(1);
-    if (e.code === "ArrowLeft") step(-1);
-  });
-</script>
+<script type="module" src="app.js"></script>
 </body>
 </html>
