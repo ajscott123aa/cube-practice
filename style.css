@@ -58,3 +58,11 @@ nav { display: flex; justify-content: center; gap: 8px; margin-bottom: 10px; }
 input[type="checkbox"] { width: 19px; height: 19px; vertical-align: -4px; margin-right: 6px; }
 table { width: 100%; border-collapse: collapse; margin-top: 8px; }
 th, td { padding: 6px; border-bottom: 1px solid #303743; text-align: left; }
+
+/* Elves' tips */
+.tip { background: #17302a; border-left: 5px solid #ffd500; border-radius: 12px; padding: 10px 16px; margin-top: 8px; text-align: left; }
+.tip p { color: #e8f3ec; }
+.tip .row { justify-content: flex-start; }
+.tip a { padding: 10px 16px; border-radius: 10px; background: #2f6fed; color: #fff; text-decoration: none; }
+.tip a small { opacity: .85; margin-left: 4px; }
+.tip a:focus-visible { outline: 3px solid #ffd500; outline-offset: 2px; }
