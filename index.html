@@ -7,7 +7,7 @@
 <title>Cube Lab</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <section id="lock" hidden>
@@ -28,12 +28,18 @@
 <main id="app" hidden>
   <nav>
     <button data-view="learn">Learn</button>
+    <button data-view="solve">Solve with me</button>
     <button data-view="train">Trainer</button>
   </nav>
 
   <section id="learn">
     <h1>Cube Lab</h1>
     <p>Finish the bottom two layers, then do steps 1 to 4 in order. Hold yellow on top.</p>
+    <div class="tip">
+      <p><b>One algorithm is only one step.</b> Your cube isn't solved until you finish all four. Some steps may already be done, so you can skip those.</p>
+      <p>Gray stickers mean "don't worry about this one yet." Try learning one or two new cases a day.</p>
+      <div class="row"><button id="readNote">📬 Read the elves' note</button></div>
+    </div>
     <h2>Step 0: The first two layers</h2>
     <div class="tip">
       <p><b>The elves' tip:</b> Most of your solve happens before the yellow cross. Learn to put a corner and its edge in together, and you'll get a lot faster. Our friend J Perm shows how.</p>
@@ -53,11 +59,42 @@
     </div>
   </section>
 
+  <section id="note" hidden>
+    <div class="letter">
+      <h1>📬 The elves upgraded your lab!</h1>
+      <p>Dear Cube Master,</p>
+      <p>We watched your first day in the Cube Lab through our snow globe. We do that with every new invention, to see what we should fix.</p>
+      <p>You did the moves, but your cube didn't come out solved. <b>That was our mistake, not yours!</b> We forgot to tell you that each algorithm is only one step out of four. The elf in charge of instructions hid in the cookie tin until lunch.</p>
+      <p>Then we got back to work. Here's what's new:</p>
+      <ul>
+        <li><b>Solve with me.</b> Tell us what your cube looks like, and we'll go step by step until it's solved.</li>
+        <li><b>Gray stickers.</b> Gray means "don't worry about this one yet."</li>
+        <li><b>Front color.</b> Pick the color facing you, and our cube turns to match yours.</li>
+        <li><b>Arrows.</b> They show where the pieces go in steps 3 and 4.</li>
+        <li><b>Practice from solved.</b> Set up any case on a solved cube, then fix it.</li>
+      </ul>
+      <p>Thank you for being our first tester. Every good invention gets better after somebody tries it.</p>
+      <p>Your friends,<br><b>The Cube Lab elves</b></p>
+      <div class="row"><button id="noteSolve" class="primary">Try Solve with me</button><button id="noteClose">Look around the lab</button></div>
+    </div>
+  </section>
+
+  <section id="solve" hidden>
+    <h1>Solve with me</h1>
+    <ol id="solveSteps"></ol>
+    <div id="solveFront" class="fronts"></div>
+    <div id="solveMain"></div>
+  </section>
+
   <section id="case" hidden>
+    <p id="caseStep"></p>
     <h1 id="caseName"></h1>
     <p id="caseTip"></p>
+    <p id="caseMatch"></p>
+    <div id="caseFront" class="fronts"></div>
     <div id="cube"></div>
     <div id="moves" aria-label="Moves"></div>
+    <p id="trick"><small>The underlined moves are one trick: R U R' U'. Learn it once and use it in lots of algorithms.</small></p>
     <div class="row">
       <button id="restart">⏮ Start over</button>
       <button id="back">◀ Back</button>
@@ -70,11 +107,33 @@
       <button data-speed="2" aria-pressed="false">Fast</button>
     </div>
     <p><small>Drag the cube to look around. Keys: space = play, ← → = one move.</small></p>
+    <div class="tip">
+      <p id="after4"></p>
+      <div class="row"><button id="nextStep" class="primary"></button></div>
+      <details id="stuck"><summary>Mine doesn't look like that</summary>
+        <p>That happens to everybody. Check your bottom two layers.</p>
+        <ul>
+          <li><b>Still solved?</b> You may have held the cube a different way. Look at your top and pick again.</li>
+          <li><b>Mixed up?</b> A move went the wrong way. Fix the bottom two layers, then start again at step 1.</li>
+          <li><b>Stuck every time?</b> If only one or three yellow edges point up in step 1, or just one corner is wrong, a 3x3 can't be solved by turning it. A piece got twisted or put back wrong. Ask a grown-up to help you take it apart and put it back together solved.</li>
+        </ul>
+        <div class="row"><button id="sameStep">Pick again</button></div>
+      </details>
+    </div>
+    <details id="setup"><summary>Practice this from a solved cube</summary>
+      <p>Hold a solved cube with yellow on top. Do these moves first:</p>
+      <p class="alg" id="setupMoves"></p>
+      <p>Now your cube has this case. Do the algorithm, and it will be solved again.</p>
+    </details>
+    <details id="letters"><summary>What do the letters mean?</summary>
+      <p>Clockwise means the way a clock turns when you look straight at that side.</p>
+      <ul id="letterList"></ul>
+    </details>
   </section>
 
   <section id="train" hidden>
     <h1>Trainer</h1>
-    <p>A case pops up and the clock starts. Do the moves on your cube, then stop the clock.</p>
+    <p>A case pops up and the clock starts. Do the moves on your cube, then stop the clock. This is speed practice for your fingers, so your cube won't end up solved. For that, use Solve with me.</p>
     <div id="stage" role="button" tabindex="0"></div>
     <div class="row" id="after" hidden>
       <button id="again" class="primary">Next case</button>
@@ -88,6 +147,6 @@
     <div class="row"><button id="reset">Erase all times</button></div>
   </section>
 </main>
-<script type="module" src="app.js"></script>
+<script type="module" src="app.js?v=3"></script>
 </body>
 </html>

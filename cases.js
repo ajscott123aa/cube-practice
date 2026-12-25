@@ -1,9 +1,26 @@
 // The 16 cases of 2-look OLL and 2-look PLL, in learning order.
+// look: how to find your case. already: when to skip. match: what has to match the screen. after: how your cube looks next.
 export const GROUPS = [
-  { id: "oll1", title: "Step 1: Yellow cross", note: "Only look at the yellow edges. Ignore the corners." },
-  { id: "oll2", title: "Step 2: Yellow top", note: "The cross is done. Now turn the corners yellow." },
-  { id: "pll1", title: "Step 3: Move the corners", note: "The top is all yellow. Look at the corner colors on the sides." },
-  { id: "pll2", title: "Step 4: Move the edges", note: "The corners are right. Only edges are left." },
+  { id: "oll1", short: "Yellow cross", title: "Step 1: Yellow cross", note: "Only look at the yellow edges. Ignore the corners.",
+    look: "Look only at the yellow edges on top. Turn the whole cube until your top looks like one of these.",
+    already: "I have a yellow cross",
+    match: "Only the yellow edges need to match. Gray means \"don't worry about this one yet.\"",
+    after: "You have a yellow cross. The corners and side colors can still be mixed up. That's supposed to happen!" },
+  { id: "oll2", short: "Yellow top", title: "Step 2: Yellow top", note: "The cross is done. Now turn the corners yellow.",
+    look: "Look at the yellow on top and the yellow around the sides. Turn the whole cube until it looks like one of these.",
+    already: "My whole top is yellow",
+    match: "Only the yellow needs to match. Gray means \"don't worry about this one yet.\"",
+    after: "Your whole top is yellow. The side colors can still be mixed up. That's supposed to happen!" },
+  { id: "pll1", short: "Corners", title: "Step 3: Move the corners", note: "The top is all yellow. Look at the corner colors on the sides.",
+    look: "Look at the two corners on each side. Do any sides have two corners the same color? If so, turn the top until those two match the center below them.",
+    already: "Every side has two matching corners",
+    match: "Match the pattern, not the exact colors. Pick your front color below to make them closer. Ignore the gray edges for now.",
+    after: "Every side has two corners that match. The edges between them can still be wrong. That's supposed to happen!" },
+  { id: "pll2", short: "Edges", title: "Step 4: Move the edges", note: "The corners are right. Only edges are left.",
+    look: "First turn the top until all the corners match the sides below them. Then find your pattern.",
+    already: "It's already solved",
+    match: "Match the pattern, not the exact colors. Turn the top until your corners match the sides, then pick your front color below.",
+    after: "Your cube is solved! If the top looks twisted, turn only the top until the sides match." },
 ];
 
 export const CASES = [
@@ -25,5 +42,5 @@ export const CASES = [
   { id: "ua", group: "pll2", name: "Ua", alg: "R U' R U R U R U' R' U' R2", tip: "One side is all one color. Hold it at the back. The front edge belongs on the right." },
   { id: "ub", group: "pll2", name: "Ub", alg: "R2 U R U R' U' R' U' R' U R'", tip: "One side is all one color. Hold it at the back. The front edge belongs on the left." },
   { id: "hperm", group: "pll2", name: "H", alg: "M2 U M2 U2 M2 U M2", tip: "Every edge belongs on the opposite side. Hold it any way you like." },
-  { id: "zperm", group: "pll2", name: "Z", alg: "M' U M2 U M2 U M' U2 M2", tip: "Every edge swaps with the one next to it. Hold it so the front and left edges swap." },
+  { id: "zperm", group: "pll2", name: "Z", alg: "M' U M2 U M2 U M' U2 M2 U'", tip: "Every edge swaps with the one next to it. Hold it so the front and left edges swap." },
 ];

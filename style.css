@@ -66,3 +66,34 @@ th, td { padding: 6px; border-bottom: 1px solid #303743; text-align: left; }
 .tip a { padding: 10px 16px; border-radius: 10px; background: #2f6fed; color: #fff; text-decoration: none; }
 .tip a small { opacity: .85; margin-left: 4px; }
 .tip a:focus-visible { outline: 3px solid #ffd500; outline-offset: 2px; }
+
+/* Solve with me, front color and help */
+#caseStep { color: #ffd98a; font-weight: 700; margin-bottom: 0; }
+#caseMatch { color: #ffd98a; }
+.fronts { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin: 10px 0; }
+.fronts button { width: 40px; height: 40px; padding: 0; border: 3px solid transparent; }
+.fronts button[aria-pressed="true"] { border-color: #fff; box-shadow: 0 0 0 3px #2f6fed; }
+#solveSteps { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; list-style: none; padding: 0; margin: 10px 0; }
+#solveSteps li { padding: 4px 12px; border-radius: 99px; background: #1e232b; color: #97a2b1; }
+#solveSteps li.now { background: #ffd500; color: #111; font-weight: 700; }
+#solveSteps li.done { background: #17302a; color: #8fe0b0; }
+.big { font-size: 1.2rem; color: #f2f4f7; }
+.huge { font-size: 5rem; margin: 0; }
+.tile.skip { background: #17302a; }
+.tile.skip span { display: grid; place-items: center; height: 96px; margin-bottom: 6px; font-size: 2.6rem; }
+.move.trick { border-bottom-color: #4fc3f7; border-bottom-width: 4px; }
+details { background: #1e232b; border-radius: 12px; padding: 10px 16px; margin-top: 10px; text-align: left; }
+.tip details { background: #10241f; }
+summary { cursor: pointer; font-weight: 700; }
+summary:focus-visible { outline: 3px solid #ffd500; outline-offset: 4px; }
+details li { margin: 6px 0; }
+#letterList { list-style: none; padding: 0; }
+#letterList b { display: inline-block; min-width: 2.2em; }
+
+/* The elves' note */
+.letter { max-width: 640px; margin: 10px auto; padding: 18px 26px; text-align: left; background: #fbf6e6; color: #26302b; border-radius: 14px; border-top: 8px solid #c8322d; border-bottom: 8px solid #22824a; }
+.letter h1 { color: #a32420; }
+.letter p { color: inherit; margin: 10px 0; }
+.letter li { margin: 5px 0; }
+.letter #noteClose { background: #d9d3bf; }
+.letter #noteSolve { color: #fff; }

@@ -59,8 +59,19 @@ export function topFace(s) {
   return out;
 }
 
-// Yellow on top, green in front: how the practice cases are held.
-export const YELLOW_TOP = { U: "Y", D: "W", F: "G", B: "B", R: "O", L: "R" };
+// Yellow on top. The sides in the order they come to the front with each "y" turn.
+const SIDES = ["G", "O", "B", "R"];
+export function yellowTop(front = "G") {
+  const i = SIDES.indexOf(front);
+  const side = k => SIDES[(i + k) % 4];
+  return { U: "Y", D: "W", F: side(0), R: side(1), B: side(2), L: side(3) };
+}
 
 // The position an algorithm fixes.
-export const caseState = alg => apply(solved(YELLOW_TOP), invert(alg));
+export const caseState = (alg, front) => apply(solved(yellowTop(front)), invert(alg));
+
+// Where each top piece goes during an algorithm: [from, to] pairs, leaving out the ones that stay put.
+export function journeys(alg) {
+  const tagged = solved().map(k => ({ ...k, c: k.n[1] === 1 ? k.p : null }));
+  return apply(tagged, alg).filter(k => k.c && String(k.c) !== String(k.p)).map(k => [k.c, k.p]);
+}
